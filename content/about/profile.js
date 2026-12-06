@@ -1,28 +1,38 @@
 // profile.js developed by Bob Tianqi Wei
 window.aboutProfile = {
-  nameHtml: "Robert (Bob) Tianqi Wei<br>魏 天祺",
+  nameHtml: "Robert (Bob) Tianqi Wei",
   pronounsHtml: "\"Tien-Chi\", he/they <a href=\"http://www.mypronouns.org/he-him\" target=\"_blank\" class=\"link-in-paragraph-grey pronouns-help-link\">(What is this?)</a>",
-  bioHtml: "I am an HCI researcher in the <a href=\"https://tangible.media.mit.edu\" target=\"_blank\" class=\"link-in-paragraph\">Tangible Media Group</a> at the <a href=\"https://www.media.mit.edu/\" target=\"_blank\" class=\"link-in-paragraph\">MIT Media Lab</a>. My research explores tangible and embodied interaction, creativity, memory, and human-AI interaction.<br>‍<br>Before joining MIT, I was a researcher at UC Berkeley’s <a href=\"https://bid.berkeley.edu/\" target=\"_blank\" class=\"link-in-paragraph\">Berkeley Institute of Design Lab (BiD)</a>, where I worked on AI-mediated creativity support. I hold an MDes in Human-Computer Interaction from UC Berkeley and a BA in Industrial Design from Tsinghua University.<br>‍<br>Outside of research, I am a classical musician, designer and frontend engineer, and I often bring these practices into my teaching and interactive prototypes.<br>",
+  bioHtml: "I am an HCI researcher in the <a href=\"https://tangible.media.mit.edu/\" target=\"_blank\" class=\"link-in-paragraph\">Tangible Media Group</a> at the <a href=\"https://www.media.mit.edu/\" target=\"_blank\" class=\"link-in-paragraph\">MIT Media Lab</a>. My research explores how computational tools can extend human expertise in understanding, creating, and shaping the physical world. Through tangible and embodied interaction, artificial intelligence, and computational design, I investigate how human knowledge, skills, and creativity can be developed, shared, and augmented across art, music, and engineering.<br>‍<br>Before joining MIT, I was a researcher at UC Berkeley’s <a href=\"https://bid.berkeley.edu/\" target=\"_blank\" class=\"link-in-paragraph\">Berkeley Institute of Design Lab (BiD)</a>, where I worked on AI-mediated creativity support. I hold an MDes in Human-Computer Interaction from UC Berkeley and a BA in Industrial Design from Tsinghua University.<br>‍<br>Outside of research, I am a classical musician, designer, and frontend engineer. These practices often inform my research, teaching, and interactive prototypes.",
   links: [
     {
       href: "/website_files/bobtianqiwei_cv.pdf",
-      label: "Full CV"
+      label: "Full CV",
+      icon: "file-cv"
     },
     {
       href: "https://github.com/bobtianqiwei",
-      label: "GitHub"
+      label: "GitHub",
+      icon: "brand-github"
     },
     {
       href: "https://www.linkedin.com/in/bobtianqiwei/",
-      label: "LinkedIn"
+      label: "LinkedIn",
+      icon: "brand-linkedin"
+    },
+    {
+      href: "https://www.instagram.com/bobtianqiwei/",
+      label: "Instagram",
+      icon: "brand-instagram"
     },
     {
       href: "https://www.youtube.com/channel/UCfxLPK0-77H4iC3pHukSrIg",
-      label: "YouTube"
+      label: "YouTube",
+      icon: "brand-youtube"
     },
     {
       href: "/about/card/",
-      label: "Contact Card"
+      label: "Contact Card",
+      icon: "address-book"
     }
   ],
   portrait: {

@@ -30,7 +30,7 @@ ${[
 function renderFooter() {
   return `  <div class="footer-wrap">
     <div>
-      <div>Bob Tianqi Wei&nbsp; 魏 天祺</div>
+      <div>Bob Tianqi Wei</div>
     </div>
     <div class="footer-links">
       <div class="text-block-83">Copyright © 2024 TIANQI&nbsp;ROBERT WEI. All rights reserved.</div>
