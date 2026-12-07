@@ -29,7 +29,7 @@
       linksElement.innerHTML = links.map(function (item) {
         return `<a href="${item.href}" target="_blank" class="about-link-icon" data-icon="${item.icon}" aria-label="${item.label}" title="${item.label}">
           <svg width="20" height="20" fill="currentColor" aria-hidden="true">
-            <use href="/images/about-link-icons.svg?v=2#${item.icon}"></use>
+            <use href="/images/about-link-icons.svg?v=3#${item.icon}"></use>
           </svg>
         </a>`;
       }).join("");

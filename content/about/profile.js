@@ -10,6 +10,11 @@ window.aboutProfile = {
       icon: "file-cv"
     },
     {
+      href: "https://scholar.google.com/citations?user=hXaSv-wAAAAJ&hl=en&oi=ao",
+      label: "Google Scholar",
+      icon: "graduation-cap"
+    },
+    {
       href: "https://github.com/bobtianqiwei",
       label: "GitHub",
       icon: "brand-github"
