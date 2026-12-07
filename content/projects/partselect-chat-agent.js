@@ -3,40 +3,48 @@ module.exports = {
   slug: "partselect-chat-agent",
   content: {
     title: "PartSelect Chat Agent",
-    description: "A software engineering case study for an AI-assisted commerce and support agent focused on refrigerator and dishwasher parts.",
+    description: "A shopping assistant that checks appliance parts against a model number and walks customers through repairs.",
     hero: {
-      headline: "An AI-assisted ecommerce and support agent for product search, compatibility checking, installation help, and troubleshooting.",
+      headline: "A shopping assistant that checks appliance parts against a model number and walks customers through repairs.",
       metaLines: [
-        "Bob Tianqi Wei",
-        "React 18, Express.js, DeepSeek API, vector retrieval",
-        "June 2025"
+        "Role: Full-Stack Software Engineer (Solo Project)",
+        "Stack: React 18 · Express.js · DeepSeek API · Vector Retrieval · June 2025"
       ],
       image: "/images/PartSelect-Agent-cover-image.jpeg"
     },
     sections: [
       {
         title: "Overview",
-        bodyHtml: "<p>PartSelect Chat Agent is a production-style chat assistant for an appliance-parts storefront. It focuses on a narrow but realistic domain: refrigerator and dishwasher parts, where users need help finding products, checking model compatibility, reading installation guidance, and troubleshooting failures.</p><p>The project was built as a software engineering exercise in turning a generic chat interface into a domain-specific support system with real business constraints, clearer scope boundaries, and useful structured outputs.</p>"
+        bodyHtml: "<p>A customer might know only that their dishwasher is leaking. Before they can order a part, they need to narrow down the cause, check that the part fits their model, and understand how to install it. I built a chat interface that keeps those steps in one conversation for dishwasher and refrigerator parts.</p>"
       },
       {
-        title: "User Experience",
-        bodyHtml: "<p>The frontend centers on a responsive chat workflow with rich product cards, compatibility checks, installation guides, and troubleshooting flows. Rather than returning plain text only, the interface is designed to help users move between questions, products, and next actions without losing context.</p><p>This mattered for the project because appliance support is not just conversational. The agent has to present part numbers, prices, compatible models, and installation steps in a way that still feels usable inside a chat interaction.</p>",
-        figure: {
-          src: "/images/partselect-chat-agent-ui.png",
-          caption: "Main interface for the PartSelect Chat Agent, combining conversational support with product and repair information."
-        }
+        title: "From a Question to a Part",
+        blocks: [
+          {
+            title: "Showing the result",
+            bodyHtml: "<p>I built the interface in React 18. Product cards keep the part number, price, and compatibility check together. Installation steps appear in the same thread, so the customer can refer back to the part while following the instructions.</p>",
+            figure: {
+              src: "/images/partselect-chat-agent-ui.png",
+              caption: "Main interface for the PartSelect Chat Agent, combining conversational support with product and repair information."
+            }
+          },
+          {
+            title: "Checking compatibility",
+            bodyHtml: "<p>The Express API routes catalog searches, model checks, installation requests, and troubleshooting to separate handlers. This keeps the rules for checking a part independent of the chat interface.</p>"
+          },
+          {
+            title: "Using the catalog",
+            bodyHtml: "<p>Vector search retrieves relevant catalog records for the question. The service passes those records to DeepSeek so it can explain the available parts using their specifications. The search and model calls sit behind separate interfaces.</p>",
+            figure: {
+              src: "/images/partselect-chat-agent-flow.png",
+              caption: "System flow for the PartSelect Chat Agent, connecting frontend interaction, business rules, retrieval, and AI response generation."
+            }
+          }
+        ]
       },
       {
-        title: "System Architecture",
-        bodyHtml: "<p>The backend uses Express.js to expose modular REST endpoints for chat, product lookup, compatibility checks, installation guides, and troubleshooting. A DeepSeek-powered response layer is combined with business context and vector retrieval so the assistant can ground responses in relevant product information instead of replying as a generic chatbot.</p><p>The implementation also includes explicit scope control and fallback behavior. If the AI service is unavailable, the application degrades gracefully through local response logic for common installation, compatibility, and troubleshooting queries.</p>",
-        figure: {
-          src: "/images/partselect-chat-agent-flow.png",
-          caption: "System flow for the PartSelect Chat Agent, connecting frontend interaction, business rules, retrieval, and AI response generation."
-        }
-      },
-      {
-        title: "Engineering Focus",
-        bodyHtml: "<p>From a software engineering perspective, the project demonstrates domain scoping, modular backend design, API orchestration, and pragmatic resilience. The assistant is constrained to the supported appliance categories, uses structured product data for retrieval and response grounding, and separates UI components from API and service layers so the system can be extended without rewriting the whole stack.</p><p>Key engineering decisions included using React functional components and hooks for the client, centralized API handling, vector-based product retrieval, and a clean fallback path when live model calls fail. The result is less about building a flashy chatbot and more about building a reliable, bounded assistant for a concrete commerce workflow.</p>"
+        title: "Handling Unsupported Questions and Timeouts",
+        bodyHtml: "<p>I limited the assistant to the two appliance categories covered by the catalog. If the model request fails or times out, local rules can still handle common compatibility checks, installation questions, and troubleshooting steps.</p>"
       },
       {
         title: "Project Links",

@@ -322,8 +322,8 @@ function renderExperiments(items) {
     <div class="work-columns w-row">
 ${items.map((item, index) => `      <div class="${index < 3 ? ["column-13","column-14","column-15"][index] + " " : ""}w-col w-col-2">
         <a href="${item.href}" class="project-link-block w-inline-block">
-          <div class="w-container">${renderImage(item.image, "image-100")}
-            <div class="work-page-project-name">${item.contentHtml}</div>
+          <div class="w-container">${renderImage(item.image, "image-100")}${item.image?.placeholderText === item.contentHtml ? "" : `
+            <div class="work-page-project-name">${item.contentHtml}</div>`}
           </div>
         </a>
       </div>`).join("\n")}

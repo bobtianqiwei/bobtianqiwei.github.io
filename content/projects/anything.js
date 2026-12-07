@@ -2,14 +2,14 @@
 module.exports = {
   slug: "anything",
   content: {
-    title: "Anything",
-    description: "Anything is an AI builder that turns natural language into working mobile apps, websites, and full-stack tools—built with real code. You can add GPT-5 and 40+ integrations in one click. It supports on-device preview with Expo Go and publishing to the web and iOS App Store, with databases, auth, storage, and payments included. For harder tasks, Max is an autonomous agent that runs your app in a browser, writes code and tests, and ships fixes/features by itself.",
+    title: "Anything (Create, Inc.)",
+    description: "I built a pipeline that turns screenshots into UI code and shipped React pages for the launch of Anything.",
     hero: {
-      headline: "Text to App: Turn your words into mobile apps, sites, tools, and products.",
+      headline: "I built a pipeline that turns screenshots into UI code and shipped React pages for the launch of Anything.",
       metaLines: [
-        "AI Software · Design Engineering",
-        "Anything (Create, Inc.)",
-        "Jul - Sep 2025"
+        "Role: Frontend Engineer (Contract)",
+        "Company: Anything (Create, Inc.) · Jul – Sep 2025",
+        "Focus: Applied AI Pipeline · Computer Vision / Typography · React & Production Frontend"
       ],
       video: {
         youtubeId: "wsR_YeWuIGw",
@@ -19,10 +19,6 @@ module.exports = {
     },
     sections: [
       {
-        title: "What Anything Is",
-        bodyHtml: "<p>Anything is an AI builder that turns natural language into working mobile apps, websites, and full-stack tools—built with real code. You can add GPT-5 and 40+ integrations in one click. It supports on-device preview with Expo Go and publishing to the web and iOS App Store, with databases, auth, storage, and payments included. For harder tasks, Max is an autonomous agent that runs your app in a browser, writes code and tests, and ships fixes/features by itself.</p>"
-      },
-      {
         title: "Product Demo",
         video: {
           youtubeId: "rVz6Pc1rhxQ",
@@ -31,19 +27,18 @@ module.exports = {
         }
       },
       {
-        title: "What I Did",
-        blocks: [
-          {
-            title: "Website & Narrative",
-            bodyHtml: "<p>Shipped high-fidelity marketing sites for the Anything AI app builder; collaborated with design and founding team. Converted Figma specs into pixel-accurate, responsive React UI.</p>",
-            cardGroup: "website",
-            cardColumns: 3
-          },
-          {
-            title: "Internal AI Design Pipeline",
-            bodyHtml: "<p>Engineered a screenshot-to-UI flow that mirrors human design practice: section clustering, grid/ hierarchy detection, component detection, scaffold-first layout, font classification for typography match, token normalization, and quality gates with retry/rollback, to improve first-pass alignment and cut manual edits.</p><p><a href=\"https://huggingface.co/AnythingAI/font-classifier-v4\" target=\"_blank\">Anything AI: Open Source Font Classifier (Hugging Face)</a></p>"
-          }
-        ]
+        title: "My Role",
+        bodyHtml: "<p>Anything lets people build web and mobile apps by describing what they want in everyday language. During my contract at Create, I worked on how the coding agent interprets visual references. I also worked with the founders and designers on the public launch.</p>"
+      },
+      {
+        title: "From Screenshot to Code",
+        bodyHtml: "<p>A screenshot shows the finished page, but it leaves the underlying layout open to interpretation. I broke generation into stages so the agent could establish the page structure before styling individual components.</p><p>The pipeline groups elements into sections, identifies grids and recurring components, and generates a layout. It then maps spacing and styles to shared design tokens. For typography, I built and released a classifier that identifies fonts from screenshots.</p><p>I added checks that let the pipeline retry a failed step or return to an earlier version when a change breaks the layout.</p><p><a href=\"https://huggingface.co/AnythingAI/font-classifier-v4\" target=\"_blank\">Anything AI: Open Source Font Classifier (Hugging Face)</a></p>"
+      },
+      {
+        title: "Launch Pages",
+        bodyHtml: "<p>I translated the team’s Figma designs into responsive React pages for the main site, the affiliate program, and the public brand library. I built reusable components and matched spacing and typography across screen sizes.</p>",
+        cardGroup: "website",
+        cardColumns: 3
       }
     ],
     cardGroups: {
@@ -69,14 +64,14 @@ module.exports = {
   views: {
     works: {
       outputPath: "works/anything/index.html",
-      metaTitle: "Anything",
+      metaTitle: "Anything (Create, Inc.)",
       backHref: "/works/",
       backLabel: "ALL WORKS",
       layout: "works-case-study"
     },
     design: {
       outputPath: "design/anything/index.html",
-      metaTitle: "Anything - Design Portfolio",
+      metaTitle: "Anything (Create, Inc.) - Design Portfolio",
       backHref: "/design/",
       backLabel: "BACK TO DESIGN",
       layout: "design-case-study",
@@ -85,7 +80,7 @@ module.exports = {
     },
     swe: {
       outputPath: "swe/classic/anything/index.html",
-      metaTitle: "Anything - Software Engineering Portfolio",
+      metaTitle: "Anything (Create, Inc.) - Software Engineering Portfolio",
       backHref: "/swe/classic/",
       backLabel: "BACK TO SOFTWARE ENGINEERING",
       layout: "swe-classic-case-study",

@@ -3,15 +3,13 @@ module.exports = {
   slug: "water-synthesizer",
   content: {
     title: "Water Synthesizer",
-    description: "A musical installation where water movement reshapes sound in real time through sensors, a microcontroller, and a digital synthesizer pipeline.",
+    description: "A musical instrument played with one hand on a keyboard and the other in water.",
     hero: {
-      headline: "A musical installation that turns water movement into live sound modulation.",
+      headline: "A musical instrument played with one hand on a keyboard and the other in water.",
       metaLines: [
-        "Musical Installation",
-        "Group work (academic)",
-        "Tianqi (Bob) Wei, Junjie Li, Kanchan Pathak",
-        "Tutor: Jeffrey Lubow, Thomas McLeish, Sudhu Tewari, Shm Almeda",
-        "2023"
+        "Role: Interaction Design, Sensor Integration & Audio Software",
+        "Team: Bob Tianqi Wei, Junjie Li, Kanchan Pathak · UC Berkeley · 2023",
+        "Advisors: Jeffrey Lubow, Thomas McLeish, Sudhu Tewari, Shm Almeda"
       ],
       video: {
         src: "https://www.youtube.com/embed/uKELzy_5S88?si=F1zaUExyEzjK2R-c",
@@ -21,8 +19,16 @@ module.exports = {
     },
     sections: [
       {
-        title: "Overview",
-        bodyHtml: "<p>Water Synthesizer is a musical device consisting of a water tank fitted with sensors, microcontroller, computer, and MIDI keyboard. When performers interact with the water while playing music, wave data is used to process the sound and adjust synthesizer parameters in real time, creating expressive changes in timbre and behavior.</p><p>The water tank was made using laser-cut acrylic sheets. The microcontroller was a Particle Photon P2, and the sensing setup used four photoresistors and an ultrasonic distance sensor. The program that processes the MIDI signals was written with p5.js.</p>"
+        title: "Playing the Water",
+        bodyHtml: "<p>The keyboard sets the notes. The water shapes their sound. A performer can hold a note and tap the surface, stir the water, or dip a hand into the tank. As the ripples travel and settle, the timbre continues to change.</p>"
+      },
+      {
+        title: "Sensing the Waves",
+        bodyHtml: "<p>We built a tank from laser-cut acrylic and fitted it with four photoresistors and an ultrasonic distance sensor. Together they register changes in light and surface height as the water moves.</p>"
+      },
+      {
+        title: "From Motion to Sound",
+        bodyHtml: "<p>A Particle Photon P2 reads the sensors and streams their values to a computer. Our p5.js application combines this stream with MIDI input from the keyboard and continuously adjusts the synthesizer parameters.</p>"
       },
       {
         title: "Gallery",

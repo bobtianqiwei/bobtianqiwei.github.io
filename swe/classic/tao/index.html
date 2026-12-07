@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <title>Tao - Software Engineering Portfolio</title>
-  <meta name="description" content="A Flutter puzzle game that combines Chinese philosophy, minimalist interface design, and multiple autoplay strategies.">
+  <meta name="description" content="A sliding tile puzzle based on the Five Elements, with six automated players you can watch and compare.">
   <meta property="og:title" content="Tao - Software Engineering Portfolio">
-  <meta property="og:description" content="A Flutter puzzle game that combines Chinese philosophy, minimalist interface design, and multiple autoplay strategies.">
+  <meta property="og:description" content="A sliding tile puzzle based on the Five Elements, with six automated players you can watch and compare.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tao - Software Engineering Portfolio">
-  <meta name="twitter:description" content="A Flutter puzzle game that combines Chinese philosophy, minimalist interface design, and multiple autoplay strategies.">
+  <meta name="twitter:description" content="A sliding tile puzzle based on the Five Elements, with six automated players you can watch and compare.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link href="/images/favicon.png" rel="shortcut icon" type="image/x-icon">
   <link href="/images/webclip.png" rel="apple-touch-icon">
@@ -59,7 +59,7 @@
           <div class="box">
             <div class="box-title">At A Glance</div>
             <div class="box-body">
-              <p>Bob Tianqi Wei</p><p>Flutter, Dart, Provider</p><p>June 2025</p>
+              <p>Role: Designer & Software Engineer</p><p>Stack: Flutter · Dart · Provider · June 2025</p>
             </div>
           </div>
           <div class="box">
@@ -76,7 +76,7 @@
         <td class="main">
         <div class="project-header">
           <h1 class="project-header-title">Tao</h1>
-          <p class="project-header-headline">A minimalist puzzle game that merges five-element characters into Dao through grid logic, adaptive UI, and multiple AI play modes.</p>
+          <p class="project-header-headline">A sliding tile puzzle based on the Five Elements, with six automated players you can watch and compare.</p>
         </div>
         <div class="project-hero-media">
       <figure class="project-figure">
@@ -87,32 +87,25 @@
         <div class="box" id="overview">
           <div class="box-title">Overview</div>
           <div class="box-body">
-            <div class="project-richtext"><p>Tao is a minimalist puzzle game inspired by 2048. Instead of numbered tiles, the game uses Chinese characters based on the five elements and their progression, eventually synthesizing into <em>道</em>. The project combines game logic, multilingual interface concerns, and a deliberately restrained visual system.</p><p>As a software project, Tao explores how a small interaction design can still support multiple layers of engineering work: game-state management, adaptive layout, animation, cross-platform deployment, and multiple autoplay strategies.</p></div>
+            <div class="project-richtext"><p>I adapted the merging rule from 2048 into a sequence of Chinese characters. Matching tiles combine and advance through the Five Elements (五行). The goal is to reach 道.</p></div>
 
           </div>
         </div>
         <div class="box" id="details">
-          <div class="box-title">Interaction and Interface</div>
+          <div class="box-title">Playing and Comparing Strategies</div>
           <div class="box-body">
-            <div class="project-richtext"><p>The interface is intentionally minimal: black and white presentation, a typography-forward visual identity, and a grid-centered layout that keeps attention on the board state. The game supports multiple board sizes, keyboard play, theme switching, and bilingual presentation in English and Chinese.</p><p>This visual restraint is part of the engineering story, not separate from it. The system has to preserve legibility and interaction clarity while scaling from compact boards to large ones and while rendering complex character transitions cleanly across platforms.</p></div>
+            <div class="project-richtext"><p>You can play with the keyboard, change the board size, and switch between Chinese and English or light and dark themes. I kept the grid monochrome so the characters and their movement carry the game.</p><p>You can also hand the board to one of six players. Random provides a baseline. Corner, Snake, Greedy, Conservative, and Advanced follow different rules for choosing a move. Switching strategies lets you see what each one does with the position you have built.</p></div>
 
           </div>
         </div>
         <div class="box" id="section-3">
-          <div class="box-title">Game Logic and AI Modes</div>
+          <div class="box-title">One Board for Human and Automated Play</div>
           <div class="box-body">
-            <div class="project-richtext"><p>The core mechanics handle tile spawning, directional movement, merging rules, score updates, win detection, and restart logic. On top of that, Tao includes several autoplay strategies, ranging from random play to multiple heuristic and model-inspired policies such as corner, snake, greedy, conservative, and advanced modes.</p><p>These autoplay modes turn the project from a simple puzzle clone into a small experimentation environment. They make it possible to compare strategies, inspect behavior, and treat the game as a space for lightweight AI-assisted interaction rather than only manual play.</p></div>
+            <div class="project-richtext"><p>I wrote the game in Dart and used Provider to share the board state across Flutter widgets. Keyboard input and automated moves go through the same rules for merging tiles, spawning new ones, and detecting a win. The widgets handle layout and animation, so I can change a strategy without touching the display.</p></div>
 
           </div>
         </div>
         <div class="box" id="section-4">
-          <div class="box-title">Technical Implementation</div>
-          <div class="box-body">
-            <div class="project-richtext"><p>The project is built with Flutter and Dart, using the Provider pattern for central game-state management. The codebase is organized around a small set of responsibilities: tile and character models, a game provider for movement and scoring logic, a main game screen, and reusable board and tile widgets.</p><p>That architecture keeps rendering, state changes, and interaction handling relatively clean while still supporting animation, responsive scaling, theme handling, and cross-platform deployment. In practical terms, Tao demonstrates careful frontend engineering in Flutter rather than backend integration work.</p></div>
-
-          </div>
-        </div>
-        <div class="box" id="section-5">
           <div class="box-title">Project Links</div>
           <div class="box-body">
             <div class="project-richtext"><p><a href="https://github.com/bobtianqiwei/Tao" target="_blank" class="link-in-paragraph">GitHub repository</a></p></div>

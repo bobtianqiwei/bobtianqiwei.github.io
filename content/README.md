@@ -63,3 +63,7 @@ Generated files from project views:
 - `/works/<slug>/index.html`
 - `/design/<slug>/index.html`
 - `/swe/classic/<slug>/index.html`
+
+The `/works/` case study template uses `.works-project-grid` with 12 columns on desktop, 8 on tablets, and 4 on phones. Use `bodyHtml` with paragraphs and lists for prose, and `figure`, `images`, `video`, or `mediaItems` for media. By default, titles, prose, galleries, and captions share the same centered eight columns on desktop and fill the grid on smaller screens. Use `.works-project-full` on a direct grid item for an unusually detailed visual that needs the full container.
+
+Use `rows` for side-by-side content. Each row takes `left` and `right` cells and defaults to 6+6 on desktop. Set `layout` to `"4+8"` or `"8+4"` for an uneven split. A row with `full` takes one cell across the grid. Paired cells stack in source order on phones.

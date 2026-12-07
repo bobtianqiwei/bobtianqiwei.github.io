@@ -3,13 +3,13 @@ module.exports = {
   slug: "ekphrasis",
   content: {
     title: "EKPHRASIS",
-    description: "An AI-mediated learning system that helps students interpret abstract graphic design vocabulary through comparative visual feedback.",
+    description: "Students explore graphic design concepts by comparing variations of their own layouts and taking turns with an AI partner.",
     hero: {
-      headline: "An AI-mediated design learning platform that makes tacit graphic design vocabulary concrete through comparative feedback and turn-taking interaction.",
+      headline: "Students explore graphic design concepts by comparing variations of their own layouts and taking turns with an AI partner.",
       metaLines: [
-        "Bob Tianqi Wei and Shayne Shen, Shm Almeda, Bjoern Hartmann",
-        "UC Berkeley",
-        "CHI 2025, full paper in progress"
+        "Role: Lead Researcher, Interaction Design & System Implementation (co-first author with Shayne Shen)",
+        "Team: Bob Tianqi Wei, Shayne Shen, Shm Almeda, Dor Abrahamson, Bjoern Hartmann · UC Berkeley",
+        "Venues: CHI 2025 Poster · Full Paper in Progress · UIST 2026 Demo"
       ],
       image: {
         src: "/images/teaser.png"
@@ -17,51 +17,20 @@ module.exports = {
     },
     sections: [
       {
-        title: "Overview",
-        bodyHtml: "<p>EKPHRASIS is an AI-mediated learning system for graphic design education. It helps students interpret abstract critique terms such as <em>visual harmony</em>, <em>balance</em>, or <em>rhythm</em> by situating them in the learner's own composition and returning comparative visual feedback rather than only verbal explanation.</p><p>The central idea is that many design terms are hard to learn not because students have never heard them, but because they struggle to translate them into visible attributes and concrete next moves. EKPHRASIS addresses that gap by turning critique into an inspectable comparison between the learner's current design, a less aligned variation, and a more aligned variation.</p>"
+        title: "Motivation",
+        bodyHtml: "<p>What would you change if a teacher asked you to make a layout more harmonious? Even a student who recognizes harmony in a finished poster may have trouble deciding what to move.</p><p>We interviewed 11 design educators and practitioners about the language of critique. Some terms were unfamiliar to students, especially across languages. Others had several meanings. A request for more contrast, for example, could refer to size, color, or spacing. Even when everyone understood a term, it could be difficult to explain how it applied to the layout in front of them.</p>"
       },
       {
-        title: "Why This Problem Is Hard",
-        bodyHtml: "<p>The new full-paper framing sharpens the research question behind EKPHRASIS: graphic design critique is often difficult for novices because its language is specialized, multiply interpretable, and underspecified until it is grounded in visual context.</p><p>Formative interviews with 11 graphic design educators and professionals surfaced three recurring barriers. <strong>Jargon</strong> makes critique feel insider-only, especially for learners from outside design or across language backgrounds. <strong>Ambiguity</strong> means a term like <em>contrast</em> may point to several different visual operations at once. <strong>Vagueness</strong> means words such as <em>harmony</em> can be recognizable in use while still resisting fixed rules.</p><p>These findings motivated EKPHRASIS as a system that makes design vocabulary inspectable rather than merely definable.</p>"
-      },
-      {
-        title: "Two Learning Interactions",
-        bodyHtml: "<p>EKPHRASIS explores two complementary interaction models for learning abstract design concepts: comparative visual feedback and turn-taking practice on a shared canvas.</p>",
+        title: "Learning Through Comparison",
         blocks: [
           {
-            title: "Comparative Visual Feedback",
-            bodyHtml: "<p>Learners create a composition and compare it with less aligned and more aligned variations generated around their own work. This makes abstract vocabulary inspectable through visible differences and supports reflection before revision.</p>",
+            title: "Visual Aids",
+            bodyHtml: "<p>A student arranges blocks on a canvas and chooses a concept to explore. We keep the original layout in the middle and show two variations beside it. The model rates one as a weaker example of the concept and the other as a stronger one. Students can see which blocks moved or changed size and decide which changes they want to try.</p>",
             video: {
               youtubeId: "z9hrltHGZ-E",
               title: "EKPHRASIS LBW video",
               caption: "Video"
-            }
-          },
-          {
-            title: "Turn-Taking Practice: EKPHRASIS Chess",
-            bodyHtml: "<p>EKPHRASIS Chess extends comparative feedback into an ongoing shared-canvas interaction. The learner and AI take turns adding blocks to the same composition while working with a selected target concept. In Help mode, the AI moves the composition toward the concept. In Oppose mode, it creates resistance while the learner continues trying to reach or maintain the target. In Random mode, it introduces an open-ended alternative. When the composition reaches a model-confidence threshold, the system pauses and asks the learner to inspect the result and explain whether they agree.</p>",
-            video: {
-              src: "https://www.youtube.com/embed/0tgsTTini3w?si=Fkp1sO06eVpoWSRY",
-              title: "EKPHRASIS Chess video",
-              allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            }
-          }
-        ]
-      },
-      {
-        title: "System Overview",
-        bodyHtml: "<p>The current system records the learner's composition, generates candidate variations by perturbing block positions and sizes, and uses a criterion-specific model to rank results into a comparative spectrum. The interface then presents the learner's original composition together with less aligned and more aligned examples.</p><p>The model is an enabling component inside the feedback loop, not the main contribution by itself. The research contribution lies in how comparative visual feedback can help learners connect abstract terminology to visible attributes, compositional differences, and actionable design decisions.</p>",
-        figure: {
-          src: "/images/ekphrasis-system.png",
-          caption: "System overview from the current full-paper draft: user composition, generated variations, classifier-assisted ranking, and comparative feedback."
-        }
-      },
-      {
-        title: "Current Prototype",
-        blocks: [
-          {
-            title: "Visual Aids",
-            bodyHtml: "<p>Learners create a composition, request visual feedback, and inspect less aligned and more aligned examples around their own artifact. The interface keeps the learner's work in the middle and returns comparative examples rather than a single corrected answer, making the target term easier to inspect and debate.</p>",
+            },
             figure: {
               src: "/images/ekphrasis-visual-aids.png",
               caption: "Visual Aids mode: the learner's composition is contextualized by less aligned and more aligned examples for the target vocabulary."
@@ -69,15 +38,33 @@ module.exports = {
           },
           {
             title: "EKPHRASIS Chess",
-            bodyHtml: "<p>The learner and AI take turns adding blocks to a shared composition while practicing a selected design concept through support, resistance, or open-ended variation.</p>",
+            bodyHtml: "<p>In Chess, the student and the AI take turns adding blocks to the same canvas. The student can choose among three ways to play.</p><ul><li><strong>Help.</strong> The AI tries to make the chosen concept more apparent.</li><li><strong>Oppose.</strong> The AI works against the concept. The student decides how to recover it on the next turn.</li><li><strong>Random.</strong> The AI places a block at random.</li></ul><p>When the model reaches a confidence threshold, play pauses. The student looks at the composition and explains whether they agree with the model.</p>",
+            video: {
+              src: "https://www.youtube.com/embed/0tgsTTini3w?si=Fkp1sO06eVpoWSRY",
+              title: "EKPHRASIS Chess video",
+              allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            },
             figure: {
               src: "/images/ekphrasis-chess.png",
               caption: "EKPHRASIS Chess supports turn-taking practice through Help, Oppose, and Random modes."
             }
+          }
+        ]
+      },
+      {
+        title: "How the System Works",
+        blocks: [
+          {
+            title: "Generating comparisons",
+            bodyHtml: "<p>The system moves and resizes blocks to generate alternatives from the current canvas. A classifier trained for the selected concept ranks the alternatives so the interface can show examples on either side of the original.</p>",
+            figure: {
+              src: "/images/ekphrasis-system.png",
+              caption: "System overview from the current full-paper draft: user composition, generated variations, classifier-assisted ranking, and comparative feedback."
+            }
           },
           {
-            title: "Study and Analytics",
-            bodyHtml: "<p>The prototype now includes dedicated study instrumentation. In Study mode, compositions, returned feedback, and event logs are saved by user and session; Analytics mode supports filtering, summaries, event timelines, and replay-oriented inspection of study traces. This makes the system usable not only as a learning interface, but also as a research instrument for studying iteration and reflection over time.</p>",
+            title: "Following a revision",
+            bodyHtml: "<p>For the study, we needed to see what feedback a student received before making a change. Study Mode records each composition, the feedback, and the actions that follow. In Analytics Mode we can filter the session timeline and replay the work.</p>",
             figures: [
               {
                 src: "/images/ekphrasis-analytics.png",
@@ -86,8 +73,8 @@ module.exports = {
             ]
           },
           {
-            title: "Supporting Tools",
-            bodyHtml: "<p>Test Model supports inspecting predictions across uploaded examples, and Label Data supports collecting new labeled compositions to extend the dataset.</p>",
+            title: "Checking the model",
+            bodyHtml: "<p>Two tools let us inspect predictions on individual layouts and label new examples for the training set.</p>",
             images: [
               "/images/ekphrasis-test-model.png",
               "/images/ekphrasis-label-data.png"
@@ -97,8 +84,12 @@ module.exports = {
         ]
       },
       {
-        title: "Research Trajectory",
-        bodyHtml: "<p>The published CHI 2025 work introduced EKPHRASIS through comparative visual aids. The ongoing full paper develops this direction through a stronger formative study, pilot observations, and a controlled-study plan. EKPHRASIS Chess explores a complementary turn-taking interaction in which learners practice design concepts through support, resistance, and reflection on a shared canvas.</p>"
+        title: "What We Learned",
+        bodyHtml: "<p>In the pilot reported at CHI 2025, two people with little or no design experience worked on visual harmony and talked through their revisions. One described harmony in terms of how evenly a layout draws attention. The other wondered whether lower contrast might explain it. The same exercise gave them different ways to reason about their choices.</p><p>We used these sessions to refine the interface and plan a controlled study. Our UIST 2026 demo presents Chess, which lets us study how students respond when the AI also makes design decisions.</p>"
+      },
+      {
+        title: "Project Links",
+        bodyHtml: "<p><a href=\"https://bobtianqiwei.github.io/website_files/PDF/ekphrasis/ekphrasis_wei_shen.pdf\" target=\"_blank\" class=\"link-in-paragraph\">Presentation slides</a></p><p><a href=\"https://github.com/bobtianqiwei/EKPHRASIS\" target=\"_blank\" class=\"link-in-paragraph\">github.com/bobtianqiwei/EKPHRASIS</a></p>"
       },
       {
         title: "Publications",
@@ -141,10 +132,6 @@ module.exports = {
             abstract: "Graphic design education often relies on examples and critique to teach abstract visual concepts such as balance and hierarchy. However, novices may struggle to translate these vague concepts into concrete visual actions, especially because the reasoning behind visual decisions is often tacit. We present a demonstration of EKPHRASIS Chess, an interactive design learning system that uses a simplified shared canvas to help learners explore the relationship between visual concepts and compositional changes. A user first places a basic visual element, such as a block, and an AI agent responds by adding another element according to a selected target concept. The system supports three response modes: Help, in which the AI moves the composition toward the concept; Oppose, in which the AI acts as a contrastive opponent that tries to destabilize the target concept while the learner attempts to maintain or recover it; and Random, in which it produces an unrelated alternative. By comparing these contrasting responses, learners can observe how specific changes in position, scale, color, and visual relation affect the expression of an abstract design concept. This demonstration invites attendees to explore how human-AI turn-taking can make tacit design knowledge visible and support reflection, experimentation, and concept learning in graphic design education."
           }
         ]
-      },
-      {
-        title: "Project Links",
-        bodyHtml: "<p><a href=\"https://bobtianqiwei.github.io/website_files/PDF/ekphrasis/ekphrasis_wei_shen.pdf\" target=\"_blank\" class=\"link-in-paragraph\">Presentation slides</a></p><p><a href=\"https://github.com/bobtianqiwei/EKPHRASIS\" target=\"_blank\" class=\"link-in-paragraph\">github.com/bobtianqiwei/EKPHRASIS</a></p>"
       }
     ]
   },

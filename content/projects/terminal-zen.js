@@ -3,36 +3,31 @@ module.exports = {
   slug: "terminal-zen",
   content: {
     title: "Terminal Zen",
-    description: "A zero-dependency terminal breathing guide that disguises rest as code and brings mindfulness into the command-line environment.",
+    description: "A breathing guide that looks like an ordinary command running in the terminal.",
     hero: {
-      headline: "A terminal-based breathing guide that looks like just another script running, but quietly turns the coding environment into a place for pause.",
+      headline: "A breathing guide that looks like an ordinary command running in the terminal.",
       metaLines: [
-        "Bob Tianqi Wei",
-        "Python, CLI design, zero-dependency tooling",
-        "July 2025"
+        "Role: Creator & Engineer",
+        "Stack: Python · Standard Library Only · macOS / Linux / Windows · July 2025"
       ],
       image: "/images/terminal-zen-cover.png"
     },
     sections: [
       {
         title: "Overview",
-        bodyHtml: "<p>Terminal Zen began from a simple but sharp observation: software work often happens in the terminal for hours at a time, and that environment rarely offers any humane interruption. Instead of building another productivity tool, this project inserts a tiny moment of breathing and attention directly into the command line.</p><p>The result is a meditation guide that disguises itself as code. It looks familiar enough to belong in the terminal, but its real purpose is to make rest feel local to the place where exhaustion actually happens.</p>"
+        bodyHtml: "<p>I wanted to take a short breathing break without opening another app. A terminal progress bar already tells you how long to wait. I used that familiar rhythm to guide a breath.</p>"
       },
       {
-        title: "What Makes It Interesting",
-        bodyHtml: "<p>The most interesting part of Terminal Zen is conceptual as much as technical. It does not fight the terminal by trying to escape it with a separate graphical interface. Instead, it accepts the terminal's visual language and repurposes it: progress bars become breathing cues, script output becomes a ritual structure, and command-line execution becomes a way to pause rather than accelerate.</p><p>That makes the project more than a utility script. It is a small intervention into work culture, one that treats the command line not only as a site of production but also as a site where care, slowness, and reflection can be designed.</p>"
-      },
-      {
-        title: "Interaction Design",
-        bodyHtml: "<p>The interaction is intentionally spare. Users can launch an interactive mode with preset sessions or specify custom breathing durations directly from the command line. During a session, ASCII progress bars fill and empty to represent inhale, hold, exhale, and pause phases, preserving the native aesthetics of terminal output while still giving clear embodied guidance.</p><p>The project also supports graceful exits, configurable timing, and completion messages drawn from philosophical traditions. These choices keep the experience lightweight while still making it feel intentional rather than novelty-driven.</p>",
+        title: "A Session",
+        bodyHtml: "<p>Choose a routine or set the length of each phase with command line flags. The bar fills as you inhale, holds still, and empties as you exhale. After the final pause, the program displays a short reflection drawn from a philosophical text.</p>",
         figure: {
           src: "/images/terminal-zen-cover.png",
           caption: "Terminal Zen uses ASCII progress bars and a command-line interface to turn terminal output into a guided breathing rhythm."
         }
       },
       {
-        title: "Engineering Approach",
-        bodyHtml: "<p>From a software engineering perspective, Terminal Zen is notable for how much it does with very little. It is implemented in Python with no external runtime dependencies, packaged as an installable command-line tool, and designed to work across macOS, Linux, and Windows. The code handles interactive mode selection, configurable breathing cycles, signal-based interruption, non-blocking key detection, and timing-sensitive progress updates inside a plain terminal session.</p><p>This minimalism is part of the engineering quality. The project avoids unnecessary infrastructure and instead focuses on reliability, portability, and fit with its environment. That restraint is what makes the concept land so cleanly.</p>"
+        title: "Timing and Keyboard Input",
+        bodyHtml: "<p>I built the tool with the Python standard library so it runs on macOS, Linux, and Windows without extra packages. The display keeps time while the program checks for keystrokes. Pressing Ctrl+C interrupts the session and returns control to the shell.</p>"
       },
       {
         title: "Project Links",

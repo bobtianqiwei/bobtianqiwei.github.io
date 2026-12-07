@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <title>Water Synthesizer - Design Portfolio</title>
-  <meta content="A musical installation where water movement reshapes sound in real time through sensors, a microcontroller, and a digital synthesizer pipeline." name="description">
+  <meta content="A musical instrument played with one hand on a keyboard and the other in water." name="description">
   <meta content="Water Synthesizer - Design Portfolio" property="og:title">
-  <meta content="A musical installation where water movement reshapes sound in real time through sensors, a microcontroller, and a digital synthesizer pipeline." property="og:description">
+  <meta content="A musical instrument played with one hand on a keyboard and the other in water." property="og:description">
   <meta content="Water Synthesizer - Design Portfolio" property="twitter:title">
-  <meta content="A musical installation where water movement reshapes sound in real time through sensors, a microcontroller, and a digital synthesizer pipeline." property="twitter:description">
+  <meta content="A musical instrument played with one hand on a keyboard and the other in water." property="twitter:description">
   <meta property="og:type" content="website">
   <meta content="summary_large_image" name="twitter:card">
   <meta content="width=device-width, initial-scale=1" name="viewport">
@@ -104,10 +104,10 @@
       <header class="design-project-header">
         <div>
           <h1 class="design-project-title">Water Synthesizer</h1>
-          <p class="design-project-headline">A musical installation that turns water movement into live sound modulation.</p>
+          <p class="design-project-headline">A musical instrument played with one hand on a keyboard and the other in water.</p>
         </div>
         <div>
-          <p class="design-project-meta">Musical Installation<br>Group work (academic)<br>Tianqi (Bob) Wei, Junjie Li, Kanchan Pathak<br>Tutor: Jeffrey Lubow, Thomas McLeish, Sudhu Tewari, Shm Almeda<br>2023</p>
+          <p class="design-project-meta">Role: Interaction Design, Sensor Integration & Audio Software<br>Team: Bob Tianqi Wei, Junjie Li, Kanchan Pathak · UC Berkeley · 2023<br>Advisors: Jeffrey Lubow, Thomas McLeish, Sudhu Tewari, Shm Almeda</p>
         </div>
       </header>
 
@@ -118,10 +118,28 @@
 
       <section class="design-project-section design-project-section-intro">
         <div class="design-project-section-head">
-          <h2 class="design-project-section-title">Overview</h2>
+          <h2 class="design-project-section-title">Playing the Water</h2>
         </div>
         <div class="design-project-section-body">
-          <div class="design-project-richtext"><p>Water Synthesizer is a musical device consisting of a water tank fitted with sensors, microcontroller, computer, and MIDI keyboard. When performers interact with the water while playing music, wave data is used to process the sound and adjust synthesizer parameters in real time, creating expressive changes in timbre and behavior.</p><p>The water tank was made using laser-cut acrylic sheets. The microcontroller was a Particle Photon P2, and the sensing setup used four photoresistors and an ultrasonic distance sensor. The program that processes the MIDI signals was written with p5.js.</p></div>
+          <div class="design-project-richtext"><p>The keyboard sets the notes. The water shapes their sound. A performer can hold a note and tap the surface, stir the water, or dip a hand into the tank. As the ripples travel and settle, the timbre continues to change.</p></div>
+
+        </div>
+      </section>
+      <section class="design-project-section">
+        <div class="design-project-section-head">
+          <h2 class="design-project-section-title">Sensing the Waves</h2>
+        </div>
+        <div class="design-project-section-body">
+          <div class="design-project-richtext"><p>We built a tank from laser-cut acrylic and fitted it with four photoresistors and an ultrasonic distance sensor. Together they register changes in light and surface height as the water moves.</p></div>
+
+        </div>
+      </section>
+      <section class="design-project-section">
+        <div class="design-project-section-head">
+          <h2 class="design-project-section-title">From Motion to Sound</h2>
+        </div>
+        <div class="design-project-section-body">
+          <div class="design-project-richtext"><p>A Particle Photon P2 reads the sensors and streams their values to a computer. Our p5.js application combines this stream with MIDI input from the keyboard and continuously adjusts the synthesizer parameters.</p></div>
 
         </div>
       </section>

@@ -418,7 +418,8 @@ function renderPublicationTitle(publication) {
 
 function renderPublicationMeta(publication) {
   const lines = [publication.authors, publication.venue, publication.status].filter(Boolean);
-  return lines.length ? `<p class="project-publication-meta">${escapeAndBreakLines(lines.join("\n"))}</p>` : "";
+  const award = publication.bestPaper ? ' <strong class="best-paper-award">BEST PAPER AWARD</strong>' : "";
+  return lines.length ? `<p class="project-publication-meta">${escapeAndBreakLines(lines.join("\n"))}${award}</p>` : "";
 }
 
 function renderPublicationLinks(publication) {
@@ -434,8 +435,10 @@ function renderPublicationAbstract(publication) {
     return "";
   }
 
-  return `      <p class="project-publication-abstract-label">ABSTRACT</p>
-      <div class="project-publication-abstract">${escapeAndBreakLines(publication.abstract)}</div>`;
+  return `      <details class="project-publication-disclosure">
+        <summary class="project-publication-abstract-label">Abstract<span class="project-publication-toggle" aria-hidden="true"></span></summary>
+        <div class="project-publication-abstract">${escapeAndBreakLines(publication.abstract)}</div>
+      </details>`;
 }
 
 function renderPublications(publications) {
@@ -581,10 +584,10 @@ ${codeBlocks.map((block) => `      <pre contenteditable="false" class="project-c
 }
 
 function renderWorksQuote(quote) {
-  const eyebrow = quote.eyebrow ? `      <p class="project-quote-eyebrow">${quote.eyebrow}</p>\n` : "";
-  return `    <blockquote class="project-quote-card">
-${eyebrow}      <div class="project-quote-text">${quote.bodyHtml || ""}</div>
-    </blockquote>`;
+  const source = quote.eyebrow ? `\n      <figcaption>${quote.eyebrow}</figcaption>` : "";
+  return `    <figure class="works-excerpt">
+      <blockquote>${quote.bodyHtml || ""}</blockquote>${source}
+    </figure>`;
 }
 
 function renderDesignImageGrid(images, columns = 2, layout = "grid") {
@@ -750,7 +753,7 @@ ${rows.map((row) => row.full
 ${renderWorksColumnCell(project, row.full)}
         </div>
       </div>`
-      : `      <div class="project-two-column-row">
+      : `      <div class="project-two-column-row${row.layout === "4+8" ? " is-4-8" : row.layout === "8+4" ? " is-8-4" : ""}">
         <div class="project-two-column-cell">
 ${renderWorksColumnCell(project, row.left)}
         </div>
@@ -861,7 +864,10 @@ function remapSweClassicHtml(html) {
     return html;
   }
 
-  return html.replace(/href="\/works\/([^"/]+)\/?"/g, 'href="/swe/classic/$1/"');
+  return html.replace(/href="(\/works\/[^"/]+\/?)"/g, (attribute, href) => {
+    const classicHref = remapSweClassicHref(href);
+    return fs.existsSync(path.join(repoRoot, classicHref, "index.html")) ? `href="${classicHref}"` : attribute;
+  });
 }
 
 function renderSharedSections(project) {
@@ -1317,7 +1323,7 @@ function renderWorksCaseStudy(project, view) {
     : "";
   return {
     body: `${renderNav("works")}
-  <div class="work-detail-page-container">
+  <div class="work-detail-page-container works-project-grid">
     <div class="w-layout-grid project-overview-grid">
       <h1 class="heading-black-big">${project.content.title}</h1>
 ${project.content.hero.headline ? `      <h1 class="heading-black-2">${project.content.hero.headline}</h1>\n` : ""}      <div class="paragraph-title-black">${project.content.hero.metaLines.join("<br>")}</div>
