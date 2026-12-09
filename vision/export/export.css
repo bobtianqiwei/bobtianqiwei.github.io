@@ -70,6 +70,44 @@ select {
   border-bottom: 1px solid #dedede;
 }
 
+.export-layout-options {
+  grid-column: 1 / -2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  font-size: 12px;
+}
+
+.export-layout-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.export-layout-options input {
+  margin: 0;
+  accent-color: #171717;
+}
+
+.export-layout-options input[type="number"],
+.export-layout-options select {
+  padding: 5px 6px;
+  border: 1px solid #cfcfcf;
+  border-radius: 0;
+  font: inherit;
+}
+
+.export-layout-options input[type="number"] {
+  width: 58px;
+}
+
+.export-layout-options select {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .export-field {
   display: grid;
   gap: 9px;
@@ -198,9 +236,8 @@ select {
 .export-card img {
   display: block;
   width: 100%;
-  aspect-ratio: 9 / 16;
+  height: auto;
   border: 1px solid #dedede;
-  object-fit: cover;
 }
 
 .export-card-meta {
@@ -238,6 +275,10 @@ select {
   .export-controls {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+
+  .export-layout-options {
+    grid-column: 1;
   }
 
   .export-generate {

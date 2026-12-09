@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
-  <link href="/vision/export/export.css" rel="stylesheet">
+  <link href="/vision/export/export.css?v=4" rel="stylesheet">
   <link href="/images/favicon.png" rel="shortcut icon" type="image/x-icon">
   <script async src="/js/posthog.js"></script>
 </head>
@@ -22,18 +22,41 @@
       <label class="export-field">
         <span>ARTICLE</span>
         <select id="article" name="article">
+          <option value="/vision/more-chinese-people-to-have-power/">我希望更多的华人拥有权力</option>
           <option value="/vision/home-lighting/">如何让家庭照明兼顾功能与美学</option>
           <option value="/vision/pavane/">Pavane pour une infante défunte</option>
         </select>
       </label>
 
-      <fieldset class="export-field export-theme">
+      <fieldset class="export-field">
+        <legend>LANGUAGE</legend>
+        <div class="export-theme-options">
+          <label><input type="radio" name="language" value="zh" checked><span lang="zh">中文</span></label>
+          <label><input type="radio" name="language" value="en"><span>EN</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="export-field">
         <legend>THEME</legend>
         <div class="export-theme-options">
           <label><input type="radio" name="theme" value="light" checked><span>LIGHT</span></label>
           <label><input type="radio" name="theme" value="dark"><span>DARK</span></label>
         </div>
       </fieldset>
+
+      <div class="export-layout-options">
+        <label>Format
+          <select name="imageHeight">
+            <option value="640">9:16 Portrait · 1080 × 1920</option>
+            <option value="480">3:4 Instagram Portrait · 1080 × 1440</option>
+            <option value="270">4:3 Instagram Landscape · 1080 × 810</option>
+          </select>
+        </label>
+        <label>Body size <input type="number" name="bodySize" min="12" max="24" value="15" required> px</label>
+        <label><input type="checkbox" name="includeCover" checked> Include cover</label>
+        <label>Cover title size <input type="number" name="coverTitleSize" min="18" max="48" value="28" required> px</label>
+        <label><input type="checkbox" name="keepParagraphs" checked> Keep paragraphs together</label>
+      </div>
 
       <button class="export-generate" type="submit">GENERATE</button>
     </form>
@@ -53,8 +76,7 @@
     <iframe id="export-frame" title="Article export renderer"></iframe>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="/vision/export/export.js"></script>
+  <script src="/vision/export/export.js?v=11"></script>
 </body>
 </html>
