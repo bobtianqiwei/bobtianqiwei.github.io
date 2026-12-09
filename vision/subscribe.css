@@ -34,6 +34,6 @@
   --sr-muted: var(--theme-muted);
   --sr-in-bg: var(--theme-surface);
   --sr-in-border: var(--theme-border);
-  --sr-btn-bg: var(--theme-text);
-  --sr-btn-text: var(--theme-bg);
+  --sr-btn-bg: var(--theme-button-bg) !important;
+  --sr-btn-text: var(--theme-button-icon) !important;
 }
