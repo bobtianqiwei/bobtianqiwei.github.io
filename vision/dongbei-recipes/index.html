@@ -13,11 +13,11 @@
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <script type="text/javascript">(function(){try{var path=window.location.pathname;var disabled=/^\/(401\.html|404\.html)$/.test(path)||/^\/welcome\/?$/.test(path)||/^\/terminal1?\/?$/.test(path);var root=document.documentElement;root.dataset.siteChromeContext='page';root.dataset.themeEnabled=disabled?'false':'true';if(disabled){return;}root.dataset.pageFade='prepare';var stored=window.localStorage.getItem('site-theme-preference');var theme=(stored==='light'||stored==='dark')?stored:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');root.dataset.theme=theme;var style=document.createElement('style');style.textContent='html,body{background-color:'+(theme==='dark'?'#141414':'#ffffff')+';}.back-to-top{background-color:'+(theme==='dark'?'#141414':'#ffffff')+';}';document.head.appendChild(style);}catch(e){}})();</script>
   <link href="/css/normalize.css" rel="stylesheet" type="text/css">
-  <link href="/vision/subscribe.css?v=3" rel="stylesheet">
+  <link href="/vision/subscribe.css?v=4" rel="stylesheet">
   <link href="/css/theme-toggle.css" rel="stylesheet" type="text/css">
   <link href="/css/webflow.css" rel="stylesheet" type="text/css">
   <link href="/css/bobtianqiwei.webflow.css" rel="stylesheet" type="text/css">
-  <link href="/vision/reflection-page.css?v=20260904-21" rel="stylesheet" type="text/css">
+  <link href="/vision/reflection-page.css?v=20261208" rel="stylesheet" type="text/css">
   <link href="/vision/dongbei-recipes/dongbei-recipes.css?v=20261021-5" rel="stylesheet" type="text/css">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous">
@@ -125,16 +125,18 @@
     <div class="vision-reflection-divider"></div>
     <section class="vision-reflection-intro" data-reflection-intro></section>
     <section data-reflection-sections></section>
-    <figure class="vision-reflection-placeholder-group">
-      <img class="vision-reflection-image" src="/images/bob-cooking.jpg" width="1219" height="1219" alt="Bob cooking in the kitchen" loading="lazy" decoding="async">
+    <figure class="vision-reflection-contained-image-block is-compact">
+      <img class="vision-reflection-contained-image" src="/images/bob-cooking.jpg" width="1219" height="1219" alt="Bob cooking in the kitchen" loading="lazy" decoding="async">
     </figure>
-    <section class="vision-subscribe" aria-label="Subscribe to Vision by email">
-      <script src="https://sendrss.com/api/v1/widget.js" data-widget="cmxflays2000fvfcdpl0qfg7q" async></script>
-    </section>
-    <div class="vision-end-nav">
-      <a href="/vision/" class="all-works w-inline-block">
-        <h1 class="all-works-head-black">BACK TO VISION</h1>
-      </a>
+    <div class="vision-article-end">
+      <section class="vision-subscribe" aria-label="Subscribe to Vision by email">
+        <script src="https://sendrss.com/api/v1/widget.js" data-widget="cmxflays2000fvfcdpl0qfg7q" async></script>
+      </section>
+      <div class="vision-end-nav">
+        <a href="/vision/" class="all-works w-inline-block">
+          <h1 class="all-works-head-black">BACK TO VISION</h1>
+        </a>
+      </div>
     </div>
   </article>
   <div class="footer-wrap">

@@ -192,6 +192,12 @@ html[data-theme="light"] .vision-reflection-section-heading {
   margin: 40px auto 44px;
 }
 
+.vision-reflection-contained-image-block.is-compact {
+  width: min(280px, 75%);
+  margin: 40px auto 0;
+  padding-bottom: 0;
+}
+
 .vision-reflection-contained-image {
   display: block;
   width: 100%;

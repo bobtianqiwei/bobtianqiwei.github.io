@@ -12,6 +12,17 @@
   margin: 0;
 }
 
+.vision-article-end {
+  display: grid;
+  grid-template-columns: minmax(0, max-content);
+  justify-content: center;
+}
+
+.vision-article-end > .vision-subscribe {
+  width: 100%;
+  contain: inline-size;
+}
+
 .vision-reflection-page .vision-reflection-shell {
   padding-bottom: clamp(40px, 6vw, 64px);
 }
