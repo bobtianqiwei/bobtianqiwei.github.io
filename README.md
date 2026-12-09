@@ -25,6 +25,12 @@ Supporting organized sections:
 
 ## Source Of Truth
 
+### Vision RSS
+
+Add published Vision articles to `reflections` in `vision/vision-content-data.js` with a plain-text `summary`, the original publication `date`, and a permanent article path. Keep the original date and path when editing an article. Keep drafts outside `reflections`.
+
+Run `npm run build:vision-feed` to regenerate `vision/feed.xml` locally. The Pages workflow regenerates the feed on every push to `main`. To enable automatic deployment, set the publishing source to **GitHub Actions** under **Settings → Pages**.
+
 ### Homepage indexes
 
 - [`content/works-index.js`](/Volumes/Disk/Programming/bobtianqiwei.github.io/content/works-index.js)

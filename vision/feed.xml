@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- vision/feed.xml developed by Bob Tianqi Wei -->
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Vision - Bob Tianqi Wei</title>
+    <link>https://bobtianqiwei.com/vision/</link>
+    <description>Reflections by Bob Tianqi Wei.</description>
+    <atom:link href="https://bobtianqiwei.com/vision/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bob’s Dongbei Recipes for Friends</title>
+      <description>Simple versions of Dongbei dishes I often cooked for friends in the U.S.</description>
+      <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+      <link>https://bobtianqiwei.com/vision/dongbei-recipes/</link>
+      <guid isPermaLink="true">https://bobtianqiwei.com/vision/dongbei-recipes/</guid>
+    </item>
+    <item>
+      <title>The Small Troubles of Good Taste</title>
+      <description>A call home and an evening walk in Boston bring back memories of mornings at my piano in San Francisco.</description>
+      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <link>https://bobtianqiwei.com/vision/small-troubles-good-taste/</link>
+      <guid isPermaLink="true">https://bobtianqiwei.com/vision/small-troubles-good-taste/</guid>
+    </item>
+    <item>
+      <title>How to Make Home Lighting Both Functional and Aesthetic</title>
+      <description>How to use layers of light to make a home work for reading, resting, and the rhythms of daily life.</description>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <link>https://bobtianqiwei.com/vision/home-lighting/</link>
+      <guid isPermaLink="true">https://bobtianqiwei.com/vision/home-lighting/</guid>
+    </item>
+    <item>
+      <title>Pavane pour une infante défunte</title>
+      <description>I play Ravel’s Pavane at home to say goodbye to my piano and to San Francisco.</description>
+      <pubDate>Tue, 02 Jun 2026 00:00:00 GMT</pubDate>
+      <link>https://bobtianqiwei.com/vision/pavane/</link>
+      <guid isPermaLink="true">https://bobtianqiwei.com/vision/pavane/</guid>
+    </item>
+    <item>
+      <title>Virtues of the Silent Orchid</title>
+      <description>Remembering my friend Shengmen Luo through Bach’s Goldberg Variations and a piece we performed together on two pianos.</description>
+      <pubDate>Sun, 29 Mar 2026 00:00:00 GMT</pubDate>
+      <link>https://bobtianqiwei.com/vision/orchid/</link>
+      <guid isPermaLink="true">https://bobtianqiwei.com/vision/orchid/</guid>
+    </item>
+    <item>
+      <title>The External Brain We&apos;ve All Adored</title>
+      <description>A reflection on how social media shapes our identities and the way we see the world.</description>
+      <pubDate>Tue, 28 Nov 2023 00:00:00 GMT</pubDate>
+      <link>https://bobtianqiwei.com/vision/external-brain/</link>
+      <guid isPermaLink="true">https://bobtianqiwei.com/vision/external-brain/</guid>
+    </item>
+  </channel>
+</rss>

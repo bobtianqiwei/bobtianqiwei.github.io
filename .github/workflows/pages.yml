@@ -1,0 +1,42 @@
+# .github/workflows/pages.yml developed by Bob Tianqi Wei
+name: Deploy website with Vision RSS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build the Vision feed
+        run: npm run build:vision-feed
+      - name: Stage the website
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/site"
+          cp vision/feed.xml "$RUNNER_TEMP/site/vision/feed.xml"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+      - uses: actions/deploy-pages@v4
+        id: deployment

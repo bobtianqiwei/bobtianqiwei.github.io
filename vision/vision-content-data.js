@@ -57,12 +57,14 @@ var VISION_CONTENT_DATA = {
   reflections: [
     {
       title: "Bob’s Dongbei Recipes for Friends",
+      summary: "Simple versions of Dongbei dishes I often cooked for friends in the U.S.",
       author: "Bob Tianqi Wei",
       date: "Oct 21, 2026",
       href: "/vision/dongbei-recipes/"
     },
     {
       title: "The Small Troubles of Good Taste",
+      summary: "A call home and an evening walk in Boston bring back memories of mornings at my piano in San Francisco.",
       author: "Bob Tianqi Wei",
       date: "September 4, 2026",
       sortDate: "2026-09-04T00:18:00",
@@ -70,6 +72,7 @@ var VISION_CONTENT_DATA = {
     },
     {
       title: "How to Make Home Lighting Both Functional and Aesthetic",
+      summary: "How to use layers of light to make a home work for reading, resting, and the rhythms of daily life.",
       author: "Bob Tianqi Wei",
       date: "Jul 14, 2026",
       href: "/vision/home-lighting/",
@@ -80,12 +83,14 @@ var VISION_CONTENT_DATA = {
     },
     {
       title: "The External Brain We've All Adored",
+      summary: "A reflection on how social media shapes our identities and the way we see the world.",
       author: "Bob Tianqi Wei",
       date: "Nov 28, 2023",
       href: "/vision/external-brain/"
     },
     {
       title: "Virtues of the Silent Orchid",
+      summary: "Remembering my friend Shengmen Luo through Bach’s Goldberg Variations and a piece we performed together on two pianos.",
       author: "Bob Tianqi Wei",
       date: "Mar 29, 2026",
       href: "/vision/orchid/",
@@ -96,6 +101,7 @@ var VISION_CONTENT_DATA = {
     },
     {
       title: "Pavane pour une infante défunte",
+      summary: "I play Ravel’s Pavane at home to say goodbye to my piano and to San Francisco.",
       author: "Bob Tianqi Wei",
       date: "Jun 2, 2026",
       href: "/vision/pavane/",
