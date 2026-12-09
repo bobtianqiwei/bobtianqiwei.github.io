@@ -4,7 +4,7 @@ var VISION_CONTENT_DATA = {
     image: {
       src: "/images/vision-1.jpg",
       sizes: "(max-width: 767px) 100vw, 44vw",
-      srcset: "/images/vision-1-p-500.jpg 500w, /images/vision-1-p-800.jpg 800w, /images/vision-1-p-1080.jpg 1080w, /images/vision-1-p-1600.jpg 1600w, /images/vision-1-p-2000.jpg 2000w, /images/vision-1-p-2600.jpg 2600w, /images/vision-1.jpg 3000w",
+      srcset: "/images/vision-1-p-800.jpg 800w, /images/vision-1-p-1600.jpg 1600w, /images/vision-1.jpg 3000w",
       alt: "Naoto Fukasawa wall-mounted CD player"
     },
     caption: "Naoto Fukasawa, Wall-mounted CD player, 1999",

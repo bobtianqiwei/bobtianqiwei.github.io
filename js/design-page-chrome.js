@@ -408,7 +408,7 @@
               </div>
             </div>
             <div>
-              <img src="/images/IMG_0179.jpg" loading="lazy" sizes="(max-width: 767px) 100vw, 320px" srcset="/images/IMG_0179-p-500.jpg 500w, /images/IMG_0179-p-800.jpg 800w, /images/IMG_0179-p-1080.jpg 1080w, /images/IMG_0179.jpg 1429w" alt="Bob Tianqi Wei portrait" class="design-page-about-image">
+              <img src="/images/IMG_0179.jpg" loading="lazy" sizes="(max-width: 767px) 100vw, 320px" srcset="/images/IMG_0179-p-800.jpg 800w, /images/IMG_0179.jpg 1429w" alt="Bob Tianqi Wei portrait" class="design-page-about-image">
             </div>
           </div>
         </div>

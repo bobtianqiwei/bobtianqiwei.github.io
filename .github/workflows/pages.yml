@@ -6,37 +6,48 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: github-pages
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/configure-pages@v5
-      - uses: actions/setup-node@v4
+      - uses: actions/configure-pages@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Build the Vision feed
         run: npm run build:vision-feed
+      - name: Install lossless JPEG optimizer
+        run: sudo apt-get install -y libjpeg-turbo-progs
       - name: Stage the website
-        run: |
-          mkdir "$RUNNER_TEMP/site"
-          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/site"
-          cp vision/feed.xml "$RUNNER_TEMP/site/vision/feed.xml"
-      - uses: actions/upload-pages-artifact@v4
+        run: python3 scripts/stage-pages.py "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages
           path: ${{ runner.temp }}/site
-      - uses: actions/deploy-pages@v4
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
         id: deployment
+        with:
+          artifact_name: github-pages

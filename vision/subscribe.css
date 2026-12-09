@@ -1,0 +1,17 @@
+/* vision/subscribe.css developed by Bob Tianqi Wei */
+.vision-subscribe {
+  width: min(calc(100% - 32px), 480px);
+  margin: clamp(32px, 6vw, 64px) auto 0;
+  padding-top: 12px;
+}
+
+/* SendRSS mounts its inline form in a shadow host inside a wrapper. */
+.vision-subscribe > div > div {
+  --sr-bg: transparent;
+  --sr-text: var(--theme-text);
+  --sr-muted: var(--theme-muted);
+  --sr-in-bg: var(--theme-surface);
+  --sr-in-border: var(--theme-border);
+  --sr-btn-bg: var(--theme-text);
+  --sr-btn-text: var(--theme-bg);
+}
