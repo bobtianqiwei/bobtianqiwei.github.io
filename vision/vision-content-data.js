@@ -54,7 +54,16 @@ var VISION_CONTENT_DATA = {
       href: "https://mp.weixin.qq.com/s/ZIeWlML8cfQKgjjwYsNg-A"
     }
   ],
+  // Add published articles here with a title, plain-text summary, original date, and permanent href.
+  // This list drives the RSS feed. Keep drafts out and preserve date and href when editing a post.
   reflections: [
+    {
+      title: "I Want More Chinese People to Have Power",
+      summary: "A reflection on education, agency, and why more Chinese people should have a say in the decisions that affect us.",
+      author: "Bob Tianqi Wei",
+      date: "Dec 9, 2026",
+      href: "/vision/more-chinese-people-to-have-power/"
+    },
     {
       title: "Bob’s Dongbei Recipes for Friends",
       summary: "Simple versions of Dongbei dishes I often cooked for friends in the U.S.",
