@@ -15,6 +15,12 @@ document.querySelectorAll(".vision-subscribe").forEach((section) => {
     if (email) email.style.fontFamily = bodyFont;
     button.style.fontFamily = titleFont;
     button.style.fontWeight = "400";
+
+    // SendRSS sets its confirmation color inline after a successful submission.
+    const statusStyle = document.createElement("style");
+    statusStyle.textContent = '.row[style*="display: none"] + .msg { color: var(--theme-text) !important; }';
+    host.shadowRoot.append(statusStyle);
+
     const credit = form.querySelector(".brand");
     if (credit) {
       credit.style.textAlign = "center";
