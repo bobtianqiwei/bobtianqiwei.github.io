@@ -83,7 +83,7 @@ function pageShell({ title, description, bodyClass = "", body }) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>${title}</title>
+  <title>${title.replace("Bob Tianqi Wei", "Robert (Bob) Tianqi Wei")}</title>
   <meta content="${description || title}" name="description">
   <meta content="${title}" property="og:title">
   <meta content="${description || title}" property="og:description">

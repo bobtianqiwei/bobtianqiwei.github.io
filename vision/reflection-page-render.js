@@ -202,7 +202,7 @@
 
       if (selectedOption.title && title) {
         title.textContent = selectedOption.title;
-        document.title = selectedOption.title + " - Bob Tianqi Wei";
+        document.title = selectedOption.title + " - Robert (Bob) Tianqi Wei";
       }
 
       switcher.style.setProperty("--vision-reflection-language-offset", selectedIndex * 40 + "px");
@@ -270,7 +270,7 @@
   var sections = document.querySelector("[data-reflection-sections]");
 
   if (data.title) {
-    document.title = data.title + " - Bob Tianqi Wei";
+    document.title = data.title + " - Robert (Bob) Tianqi Wei";
   }
 
   if (title) {
