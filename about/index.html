@@ -110,13 +110,29 @@
 }
 
 #about-profile-portrait {
+  position: relative;
   background-position: left top;
 }
 
+#about-profile-portrait .portrait-previous-frame {
+  position: absolute;
+  inset: 0;
+  background: left top / contain no-repeat;
+  pointer-events: none;
+  opacity: 0;
+}
+
 #about-profile-portrait .image-about-animation {
+  position: relative;
   width: 100%;
   height: auto;
-  transition: none;
+  transition: opacity 75ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #about-profile-portrait .image-about-animation {
+    transition: none;
+  }
 }
 
 #about-profile-portrait:hover .image-about-animation {

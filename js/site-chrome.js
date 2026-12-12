@@ -511,7 +511,8 @@
   }
 
   function applyPageFade() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (document.body.matches(".works-index-page, .vision-page-layout") ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.dataset.pageFade = "done";
       return;
     }

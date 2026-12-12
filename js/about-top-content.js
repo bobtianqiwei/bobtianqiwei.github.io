@@ -43,6 +43,11 @@
 
       if (frames.length) {
         portraitElement.style.backgroundImage = 'url("' + frames[0] + '")';
+        const previousFrame = document.createElement("span");
+        previousFrame.className = "portrait-previous-frame";
+        portraitElement.prepend(previousFrame);
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let fade;
 
         window.aboutPortraitFramesReady = Promise.all(frames.map(function (src) {
           return new Promise(function (resolve) {
@@ -68,6 +73,11 @@
           const frame = Math.round(angle / (Math.PI * 2 / frames.length)) % frames.length;
 
           if (frame !== currentFrame) {
+            if (fade) fade.cancel();
+            if (event.type === "pointermove" && !reducedMotion.matches) {
+              previousFrame.style.backgroundImage = portraitElement.style.backgroundImage;
+              fade = previousFrame.animate([{ opacity: 1 }, { opacity: 0 }], 75);
+            }
             currentFrame = frame;
             portraitElement.style.backgroundImage = 'url("' + frames[frame] + '")';
           }

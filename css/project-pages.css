@@ -1277,6 +1277,12 @@ html[data-theme="dark"] .stringed-system-arrow {
   line-height: 1.5;
 }
 
+.works-project-grid :is(img, a:has(> img)) + figcaption.image-description,
+.works-project-grid .video-frame + .image-description,
+.works-project-grid .project-media-card:has(> .video-frame) > figcaption.image-description {
+  text-align: center;
+}
+
 .works-excerpt {
   margin: clamp(32px, 5vw, 64px) 0 36px;
 }

@@ -37,7 +37,13 @@
 
     if (body) {
       if (Array.isArray(sectionData.bodyParagraphs)) {
-        body.innerHTML = sectionData.bodyParagraphs.join("<br><br>");
+        if (document.body.classList.contains("vision-page-layout")) {
+          body.innerHTML = sectionData.bodyParagraphs.map(function (paragraph) {
+            return '<span class="vision-paragraph">' + paragraph + '</span>';
+          }).join("");
+        } else {
+          body.innerHTML = sectionData.bodyParagraphs.join("<br><br>");
+        }
       } else {
         body.innerHTML = sectionData.bodyHtml || "";
       }
@@ -99,27 +105,28 @@
     var cards = Array.prototype.slice.call(container.children);
     var columnCount = styles.gridTemplateColumns.split(/\s+/).filter(Boolean).length;
 
-    cards.forEach(function (card, index) {
-      card.style.gridColumnStart = columnCount > 1
-        ? String(index % columnCount + 1)
-        : "";
-    });
-
     if (!Number.isFinite(rowHeight)) {
       cards.forEach(function (card) {
+        card.style.gridColumnStart = "";
         card.style.gridRowEnd = "";
       });
       return;
     }
 
-    cards.forEach(function (card) {
-      card.style.gridRowEnd = "auto";
+    var rowSpans = cards.map(function (card) {
+      var cardHeight = card.getBoundingClientRect().height;
+      return Math.ceil((cardHeight + visualGap) / (rowHeight + rowGap));
     });
 
-    cards.forEach(function (card) {
-      var cardHeight = card.getBoundingClientRect().height;
-      var rowSpan = Math.ceil((cardHeight + visualGap) / (rowHeight + rowGap));
-      card.style.gridRowEnd = "span " + rowSpan;
+    var balanceColumns = container.id === "vision-reflection-list";
+    var heights = new Array(columnCount).fill(0);
+    cards.forEach(function (card, index) {
+      var column = balanceColumns
+        ? heights.indexOf(Math.min(...heights))
+        : index % columnCount;
+      card.style.gridColumnStart = String(column + 1);
+      card.style.gridRowEnd = "span " + rowSpans[index];
+      heights[column] += rowSpans[index];
     });
   }
 
