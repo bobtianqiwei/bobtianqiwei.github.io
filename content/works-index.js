@@ -183,6 +183,15 @@ module.exports = {
     },
     {
       "section": "TANGIBLE SYSTEMS",
+      "href": "/works/nudge/",
+      "className": "project-link-block w-inline-block",
+      "image": "/images/nudge/cover.png",
+      "contentHtml": "nudge",
+      "lightbox": null,
+      "order": 0.5
+    },
+    {
+      "section": "TANGIBLE SYSTEMS",
       "href": "/works/morphingskin/",
       "className": "project-link-block w-inline-block",
       "image": "/images/MorphingSkin.jpg",

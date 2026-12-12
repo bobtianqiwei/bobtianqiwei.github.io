@@ -62,7 +62,11 @@ var VISION_CONTENT_DATA = {
       summary: "A reflection on education, agency, and why more Chinese people should have a say in the decisions that affect us.",
       author: "Bob Tianqi Wei",
       date: "Dec 9, 2026",
-      href: "/vision/more-chinese-people-to-have-power/"
+      href: "/vision/more-chinese-people-to-have-power/",
+      image: {
+        src: "/vision/more-chinese-people-to-have-power/liang.jpg",
+        alt: "Portrait of Jacky Jie Cai Liang"
+      }
     },
     {
       title: "Bob’s Dongbei Recipes for Friends",
