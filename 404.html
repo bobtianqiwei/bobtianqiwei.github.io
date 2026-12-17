@@ -56,8 +56,8 @@
       translate: var(--x, 0px) var(--y, 0px);
     }
 
-    .links a { z-index: 1; }
-    .links a:is(:hover, :focus) { z-index: 2; }
+    .links > * { z-index: 1; }
+    .links > :is(:hover, :focus) { z-index: 2; }
 
     .art {
       display: flex;
@@ -130,6 +130,22 @@
       color: var(--ink);
       font-weight: 650;
     }
+
+    .xp-button {
+      min-height: 32px;
+      padding: 4px 14px;
+      border: 1px solid #003c74;
+      border-radius: 3px;
+      background: linear-gradient(#fff, #f3f3ef 75%, #d6d0ba);
+      box-shadow: inset 0 0 0 1px #fff;
+      color: #000;
+      font: 13px Tahoma, Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .xp-button:hover { box-shadow: inset 0 0 0 2px #f6c65b; }
+    .xp-button:active { background: #dedacc; box-shadow: inset 1px 1px 2px #aaa; }
+    .xp-button:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
 
     .computer-link {
       display: grid;
@@ -221,6 +237,7 @@
       <p class="wallpaper-text" data-drift>The page you are looking for doesn't exist or has been moved.</p>
       <nav class="links" aria-label="Where to go next">
         <a class="home-link wallpaper-text" data-drift href="/">Home</a>
+        <button type="button" class="xp-button footer-lucky" data-drift hidden>I'm Feeling Lucky ↗</button>
         <a class="computer-link" data-drift href="/swe/?power=off">
           <span class="computer-title">Bob's Childhood Computer</span>
           <span class="computer-body"><img src="/swe/winxp/static/media/xp/my-computer.png" width="32" height="32" alt=""></span>
@@ -228,11 +245,13 @@
       </nav>
     </main>
   </div>
-  <script>
+  <script type="module">
+    import "/js/footer-lucky.mjs";
+
     const stage = document.querySelector(".stage");
     const message = document.querySelector(".message");
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    const velocities = [[-7, -6], [3, -9], [9, -4], [7, 6], [-9, 3], [6, 7], [-6, 9], [9, 4]];
+    const velocities = [[-7, -6], [3, -9], [9, -4], [7, 6], [-9, 3], [6, 7], [-6, 9], [4, -8], [9, 4]];
     const items = Array.from(message.querySelectorAll("[data-drift]"), (element, index) => ({
       element,
       dx: velocities[index][0],
@@ -287,7 +306,7 @@
       previousTime = time;
 
       for (const item of items) {
-        item.paused = item.element.matches("a:hover, a:focus");
+        item.paused = item.element.matches(":is(a, button):is(:hover, :focus)");
       }
 
       moveAxis("x", "y", "width", "height", "dx", stage.clientWidth, elapsed);
