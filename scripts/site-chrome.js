@@ -1,5 +1,8 @@
 // scripts/site-chrome.js developed by Bob Tianqi Wei
+const { readFileSync } = require("node:fs");
+const { join } = require("node:path");
 const worksIndexPath = "/works/";
+const footerHtml = readFileSync(join(__dirname, "../partials/footer.html"), "utf8").trim();
 
 function navLink({ href, label, isCurrent }) {
   const ariaCurrent = isCurrent ? ' aria-current="page"' : "";
@@ -28,19 +31,7 @@ ${[
 }
 
 function renderFooter() {
-  return `  <div class="footer-wrap">
-    <div>
-      <div>Bob Tianqi Wei</div>
-    </div>
-    <div class="footer-links">
-      <div class="text-block-83">Copyright © 2026 TIANQI&nbsp;ROBERT WEI. All rights reserved.</div>
-      <button type="button" class="theme-toggle" data-theme-toggle hidden aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
-        <span class="theme-toggle-track">
-          <span class="theme-toggle-thumb"></span>
-        </span>
-      </button>
-    </div>
-  </div>`;
+  return footerHtml.replace(/^/gm, "  ");
 }
 
 function inferCurrentSection(relativePath) {

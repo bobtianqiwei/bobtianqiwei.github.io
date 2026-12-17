@@ -1,0 +1,8 @@
+// content/lucky-links.mjs developed by Bob Tianqi Wei
+// Add one URL per line. Use a site path starting with / or a full https:// URL.
+export default [
+  "/vision/more-chinese-people-to-have-power/",
+  "https://youtu.be/s2DVo2AbKN4?si=1MxqS4dFBiT4AXZx",
+  "/works/experiments/buddha-machine/",
+  "/swe/?power=off",
+];

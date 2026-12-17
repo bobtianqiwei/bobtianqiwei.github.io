@@ -792,6 +792,7 @@ figcaption {
   background-color: #fff;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   padding: 40px 50px;
   display: flex;
   position: relative;
@@ -822,8 +823,26 @@ figcaption {
 
 .footer-links {
   align-items: center;
-  margin-right: 0;
+  gap: 16px;
   display: flex;
+}
+
+.footer-wrap .text-block-83 {
+  text-align: left;
+}
+
+.footer-lucky {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.footer-lucky:hover {
+  text-decoration: underline;
 }
 
 .footer-item {
@@ -3463,7 +3482,6 @@ figcaption {
 
 .text-block-83 {
   color: #1a1b1f4f;
-  margin-right: -7px;
   font-size: 10px;
   line-height: 120%;
 }
@@ -5148,16 +5166,11 @@ figcaption {
   }
 
   .footer-wrap {
-    text-align: center;
-    flex-direction: column;
+    padding-inline: 15px;
   }
 
   .webflow-link {
     margin-bottom: 15px;
-  }
-
-  .footer-links {
-    flex-direction: column;
   }
 
   .footer-item {
@@ -5670,7 +5683,7 @@ figcaption {
     padding-right: 15px;
   }
 
-  .contact-form, .contact-form-wrap, .footer-wrap {
+  .contact-form, .contact-form-wrap {
     flex-direction: column;
   }
 

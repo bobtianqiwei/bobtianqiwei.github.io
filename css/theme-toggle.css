@@ -498,19 +498,6 @@ html[data-theme-enabled="true"] .button.cc-white-button {
   transition: var(--theme-transition), opacity .2s;
 }
 
-html[data-theme-enabled="true"] .footer-links {
-  align-items: center;
-  flex: 1 1 auto;
-  gap: 24px;
-  justify-content: flex-end;
-  margin-left: auto;
-}
-
-html[data-theme-enabled="true"] .footer-links .text-block-83 {
-  margin-right: 0;
-  text-align: right;
-}
-
 /* Keep the homepage hero layers transparent and above the video so the background video remains visible. */
 html[data-theme-enabled="true"] body.body-5 .section-13,
 html[data-theme-enabled="true"] body.body-5 .container-15 {
@@ -721,9 +708,5 @@ html[data-theme-enabled="true"] .theme-toggle:focus-visible .theme-toggle-track 
 @media screen and (max-width: 767px) {
   :root {
     --footer-offset: 168px;
-  }
-
-  html[data-theme-enabled="true"] .footer-links {
-    justify-content: center;
   }
 }

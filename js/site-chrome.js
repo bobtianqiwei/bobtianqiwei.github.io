@@ -667,6 +667,9 @@
 
   replaceAll(navSelector, navHtml, applyCurrentState);
   replaceAll(footerSelector, footerHtml, wireThemeToggle);
+  if (document.querySelector(".footer-lucky")) {
+    import("/js/footer-lucky.mjs");
+  }
   updateThemeToggle();
   wireBackToTop();
   wireBobCatWidget();

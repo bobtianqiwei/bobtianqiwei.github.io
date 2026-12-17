@@ -66,8 +66,11 @@ function replaceDivBlock(html, marker, replacement) {
 }
 
 function syncFile(absolutePath) {
-  const originalHtml = fs.readFileSync(absolutePath, "utf8");
   const relativePath = path.relative(repoRoot, absolutePath);
+  if (relativePath === "partials/footer.html") {
+    return false;
+  }
+  const originalHtml = fs.readFileSync(absolutePath, "utf8");
   const currentSection = inferCurrentSection(relativePath);
 
   let nextHtml = originalHtml;
@@ -77,9 +80,12 @@ function syncFile(absolutePath) {
   nextHtml = navResult.html;
   changed = changed || navResult.changed;
 
-  const footerResult = replaceDivBlock(nextHtml, footerMarker, renderFooter());
-  nextHtml = footerResult.html;
-  changed = changed || footerResult.changed;
+  // The homepage footer also contains the background video status.
+  if (relativePath !== "index.html") {
+    const footerResult = replaceDivBlock(nextHtml, footerMarker, renderFooter());
+    nextHtml = footerResult.html;
+    changed = changed || footerResult.changed;
+  }
 
   if (!changed || nextHtml === originalHtml) {
     return false;
