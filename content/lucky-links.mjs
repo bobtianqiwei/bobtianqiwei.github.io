@@ -9,4 +9,5 @@ export default [
   "/videos/lucky-video-1.mp4",
   "/videos/lucky-video-2.mp4",
   "https://youtu.be/_66HJ5iw4aA?si=zkJMa26G4H5Yebnz",
+  "/jiafei-studio/",
 ];

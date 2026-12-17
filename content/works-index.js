@@ -943,6 +943,15 @@ module.exports = {
       "order": 12
     },
     {
+      "section": "DIGITAL INTERFACES",
+      "href": "/jiafei-studio/",
+      "className": "project-link-block w-inline-block",
+      "image": "/images/jiafei-studio-cover.jpg",
+      "contentHtml": "Jiafei Studio",
+      "lightbox": null,
+      "order": 13
+    },
+    {
       "section": "FINE ART",
       "href": "/works/hui/",
       "className": "fine-art-link-block w-inline-block",

@@ -4,6 +4,8 @@ name: Deploy website with Vision RSS
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '23 9 * * *'
   workflow_dispatch:
 
 permissions: {}
@@ -31,6 +33,31 @@ jobs:
         run: sudo apt-get install -y libjpeg-turbo-progs
       - name: Stage the website
         run: python3 scripts/stage-pages.py "$RUNNER_TEMP/site"
+      - name: Check out Jiafei Studio
+        id: jiafei_source
+        uses: actions/checkout@v6
+        continue-on-error: true
+        with:
+          repository: bobtianqiwei/jiafei-studio
+          ref: main
+          path: .jiafei-studio-source
+          persist-credentials: false
+      - name: Build Jiafei Studio
+        id: jiafei_build
+        if: steps.jiafei_source.outcome == 'success'
+        continue-on-error: true
+        working-directory: .jiafei-studio-source
+        run: |
+          npm ci
+          npm run build
+          test -f dist/index.html
+          cmp public/voice.wav dist/voice.wav
+          cp LICENSE README.md dist/
+      - name: Stage the latest Jiafei Studio build
+        if: steps.jiafei_build.outcome == 'success'
+        run: |
+          rm -r -- "$RUNNER_TEMP/site/jiafei-studio"
+          mv .jiafei-studio-source/dist "$RUNNER_TEMP/site/jiafei-studio"
       - uses: actions/upload-pages-artifact@v5
         with:
           name: github-pages

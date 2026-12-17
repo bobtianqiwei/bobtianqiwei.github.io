@@ -1,0 +1,226 @@
+<!-- index.html developed by Bob Tianqi Wei -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Jiafei Studio</title>
+    <script type="module" crossorigin src="./assets/index-1iMMDzP3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CLPCVPQD.css">
+  </head>
+  <body>
+    <header>
+      <h1>
+        <svg viewBox="0 -6 520 146" role="group" aria-label="Jiafei Studio">
+          <defs>
+            <linearGradient id="candy" x2="0" y2="1">
+              <stop stop-color="#ffbff9" />
+              <stop offset=".44" stop-color="#ff48bd" />
+              <stop offset=".56" stop-color="#ee0084" />
+              <stop offset=".78" stop-color="#ff299a" />
+              <stop offset="1" stop-color="#930269" />
+            </linearGradient>
+            <text
+              id="name"
+              x="102"
+              y="90"
+              textLength="384"
+              lengthAdjust="spacingAndGlyphs"
+            >
+              Jiafei Studio
+            </text>
+            <path
+              id="flare"
+              d="M0-22Q2-2 17 0Q2 2 0 22Q-2 2-17 0Q-2-2 0-22"
+              fill="white"
+            />
+          </defs>
+          <g transform="rotate(-3 250 72)">
+            <path d="M64 108Q186 132 480 76Q243 146 64 108" fill="#fff" />
+            <image
+              href="./jiafei-avocado.webp"
+              x="-4"
+              y="3"
+              width="124"
+              height="124"
+            />
+            <g stroke-linejoin="round">
+              <use href="#name" y="3" stroke="#8a1669" stroke-width="11" />
+              <use href="#name" stroke="white" stroke-width="10" />
+              <use
+                href="#name"
+                stroke="#a80b65"
+                stroke-width="2"
+                fill="url(#candy)"
+              />
+            </g>
+            <use href="#flare" x="30" y="26" />
+            <use href="#flare" x="481" y="30" />
+            <use href="#flare" transform="translate(503 53) scale(.46)" />
+            <use href="#flare" transform="translate(276 91) scale(.55)" />
+            <a
+              href="https://github.com/bobtianqiwei/jiafei-studio"
+              target="_blank"
+              rel="noopener"
+            >
+              <text
+                x="120"
+                y="119"
+                textLength="354"
+                lengthAdjust="spacingAndGlyphs"
+              >
+                github.com/bobtianqiwei/jiafei-studio
+              </text>
+            </a>
+          </g>
+        </svg>
+      </h1>
+    </header>
+    <main>
+      <nav>
+        <button id="import" class="pink">
+          <i data-lucide="upload"></i>Import MIDI or audio
+        </button>
+        <button id="demo"><i data-lucide="shuffle"></i>Try a demo</button>
+        <span class="grow"></span>
+        <button id="voice">
+          <i data-lucide="mic"></i><span id="source">Voice</span
+          ><i data-lucide="chevron-down"></i>
+        </button>
+        <button id="export"><i data-lucide="download"></i>Export WAV</button>
+      </nav>
+      <div class="layout">
+        <section class="editor">
+          <div class="bar transport">
+            <button id="play" class="pink" aria-label="Play">
+              <i data-lucide="play"></i>
+            </button>
+            <button id="stop" title="Stop"><i data-lucide="square"></i></button>
+            <div class="lcd">
+              <time>00:00.0</time
+              ><label
+                ><input
+                  id="tempo"
+                  type="number"
+                  min="40"
+                  max="250"
+                  value="132"
+                />
+                BPM</label
+              >
+            </div>
+            <button id="loop" class="on" title="Loop">
+              <i data-lucide="repeat"></i>
+            </button>
+            <span class="grow"></span
+            ><button id="undo" title="Undo">
+              <i data-lucide="undo-2"></i>
+            </button>
+            <button id="minus" title="Zoom out">
+              <i data-lucide="zoom-out"></i></button
+            ><button id="plus" title="Zoom in">
+              <i data-lucide="zoom-in"></i>
+            </button>
+          </div>
+          <div class="bar tools">
+            <select id="track" title="Track"></select
+            ><button id="add" title="Add vocal track">
+              <i data-lucide="plus"></i>
+            </button>
+            <button id="remove" title="Remove track">−</button
+            ><button id="mute" title="Mute track">
+              <i data-lucide="volume-2"></i>
+            </button>
+            <input type="range" id="gain" title="Track level" value="80" />
+            <span class="grow"></span
+            ><select id="mapping" title="Lyric mapping">
+              <option>One per note</option>
+              <option>By phrase</option>
+              <option>Random</option>
+            </select>
+            <select id="syllable" title="Selected syllable"></select>
+            <button id="scream" title="Apply scream to the selected note">
+              <i data-lucide="audio-lines"></i>Scream
+            </button>
+          </div>
+          <div id="scroll"><div id="roll"></div></div>
+          <div class="foot">
+            <button id="trill" title="Toggle trill on the selected note" disabled>Trill</button>
+            <span id="status" role="status"
+              >Click to draw · Drag to move · Right-click to delete</span
+            ><button id="back">
+              <i data-lucide="music-2"></i>Backing track
+            </button>
+          </div>
+        </section>
+        <section class="chaos">
+          <h2>
+            <i data-lucide="zap"></i>Chaos Engine<button
+              id="reset"
+              title="Reset effects"
+            >
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+          </h2>
+          <div id="sliders"></div>
+          <div id="accentRow">
+            <button id="accent">Scream accent</button>
+            <output id="thresholdValue" for="threshold"></output>
+            <input aria-label="Scream velocity threshold" id="threshold" type="range" min="1" max="127" value="110"/>
+          </div>
+          <button id="random"><i data-lucide="dices"></i>Surprise me!</button>
+        </section>
+      </div>
+      <section class="piano">
+        <div class="bar">
+          <h2><i data-lucide="piano"></i>Live Piano</h2>
+          <span class="grow"></span>
+          <button id="down" aria-label="Octave down">−</button
+          ><b id="oct">Octave 4</b
+          ><button id="up" aria-label="Octave up">+</button
+          ><button id="preferences" aria-label="Settings" title="Settings">⚙</button>
+          <button id="midi"><i data-lucide="cable"></i>Connect MIDI</button>
+        </div>
+        <div id="keys"></div>
+      </section>
+    </main>
+    <dialog>
+      <form method="dialog">
+        <h2>Voice bank<button>×</button></h2>
+      </form>
+      <p>
+        Import an isolated vocal clip. Enter one label per syllable, separated
+        by spaces. Trim silence first.
+      </p>
+      <p>
+        For Ye Hua Xiang, load the prepared voice.wav or the
+        <a
+          href="https://www.myinstants.com/en/instant/jiafei-ye-hua-xiang-35735/"
+          target="_blank"
+          style="display: inline; padding: 0"
+          >reference MP3</a
+        >
+        if you have permission. The MP3 keeps the original backing.
+      </p>
+      <input id="lyrics" aria-label="Syllables" /><button
+        id="clip"
+        class="pink"
+      >
+        Load vocal</button
+      ><button id="restore">Use default</button>
+    </dialog>
+    <dialog id="prefs">
+      <form method="dialog">
+        <h2>Settings<button aria-label="Close">×</button></h2>
+        <label>Live chord window (ms)<input type="number" id="liveMs" min="0" max="400" value="100"></label>
+        <label>Piano roll chord window (ms)<input type="number" id="rollMs" min="0" max="400" value="50"></label>
+        <label>Trill speed (Hz)<input type="number" id="trillHz" min="1" max="20" value="9"></label>
+        <label>Trill interval (semitones)<input type="number" id="interval" min="1" max="12" value="5"></label>
+        <label>Release (ms)<input type="number" id="releaseMs" min="0" max="150" value="8"></label>
+        <button type="button" id="defaults">Reset settings</button>
+      </form>
+    </dialog>
+    <input type="file" hidden id="file" />
+  </body>
+</html>
