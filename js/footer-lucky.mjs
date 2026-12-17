@@ -5,7 +5,8 @@ if (links.length > 0) {
   document.querySelectorAll(".footer-lucky").forEach((button) => {
     button.hidden = false;
     button.addEventListener("click", () => {
-      window.location.assign(links[Math.floor(Math.random() * links.length)]);
+      const link = links[Math.floor(Math.random() * links.length)];
+      window.open(link, "_blank", "noopener");
     });
   });
 }
