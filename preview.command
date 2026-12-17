@@ -12,7 +12,7 @@ echo "URL: http://localhost:${PORT}/"
 echo "Stop with Ctrl+C"
 echo
 
-python3 -m http.server "$PORT" >/tmp/bobtianqiwei-github-io-preview.log 2>&1 &
+ruby -run -e httpd -- --bind-address=localhost --port="$PORT" . >/tmp/bobtianqiwei-github-io-preview.log 2>&1 &
 SERVER_PID=$!
 trap 'kill "$SERVER_PID" 2>/dev/null || true' INT TERM EXIT
 
