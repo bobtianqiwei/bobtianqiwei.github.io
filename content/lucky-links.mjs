@@ -3,6 +3,7 @@
 export default [
   "/vision/more-chinese-people-to-have-power/",
   "https://youtu.be/s2DVo2AbKN4?si=1MxqS4dFBiT4AXZx",
+  "https://youtu.be/ruUiSpnRj2E",
   "/works/experiments/buddha-machine/",
   "/swe/?power=off",
   "/videos/lucky-video-1.mp4",
