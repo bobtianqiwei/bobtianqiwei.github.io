@@ -5,4 +5,6 @@ export default [
   "https://youtu.be/s2DVo2AbKN4?si=1MxqS4dFBiT4AXZx",
   "/works/experiments/buddha-machine/",
   "/swe/?power=off",
+  "/videos/lucky-video-1.mp4",
+  "/videos/lucky-video-2.mp4",
 ];
