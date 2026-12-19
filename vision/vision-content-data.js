@@ -29,6 +29,11 @@ var VISION_CONTENT_DATA = {
   },
   furtherReading: [
     {
+      title: "Designing Technology to Make Us More Human",
+      author: "Hannah Whitman · MIT Media Lab",
+      href: "https://www.media.mit.edu/posts/designing-technology-to-make-us-more-human/"
+    },
+    {
       title: "Searching for the Non-Consequential: Dialectical Activities in HCI and the Limits of Computers",
       author: "Haoqi Zhang",
       href: "https://dl.acm.org/doi/full/10.1145/3613904.3641945"
