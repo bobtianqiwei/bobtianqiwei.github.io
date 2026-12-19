@@ -1,6 +1,10 @@
 // news.js developed by Bob Tianqi Wei
 window.aboutNewsItems = [
   {
+    date: "Dec 18, 2026",
+    textHtml: "MIT Media Lab featured my research in <a href=\"https://www.media.mit.edu/posts/designing-technology-to-make-us-more-human/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"link-in-paragraph\"><em>Designing Technology to Make Us More Human</em></a>."
+  },
+  {
     date: "Nov 14, 2026",
     textHtml: "Invited talk at Lanzhou University."
   },
